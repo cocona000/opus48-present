@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Opus 4.8 チートシート</title>
+<style>
+  :root{
+    --ink:#2b2333; --sub:#6b6477; --accent:#7c5cff; --accent2:#ff7a59;
+    --good:#1faa6b; --bad:#e2574c; --line:#e7e2f2; --soft:#f3effd; --card:#fff;
+  }
+  @page{ size:A4; margin:12mm; }
+  *{ box-sizing:border-box; }
+  body{
+    margin:0; color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.5; font-size:11px; background:#faf8ff;
+  }
+  .sheet{
+    width:210mm; min-height:297mm; margin:0 auto; background:#fff;
+    padding:14mm 13mm; page-break-after:always;
+  }
+  .sheet:last-child{ page-break-after:auto; }
+
+  /* header */
+  .hd{ display:flex; align-items:center; justify-content:space-between;
+    background:linear-gradient(135deg,#7c5cff,#9a6bff 55%,#ff7a59); color:#fff;
+    border-radius:14px; padding:16px 20px; margin-bottom:14px; }
+  .hd h1{ font-size:22px; margin:0; font-weight:800; letter-spacing:.01em; }
+  .hd h1 small{ display:block; font-size:11px; font-weight:600; opacity:.92; margin-top:3px; }
+  .hd .tag{ font-size:10px; font-weight:700; letter-spacing:.14em; background:rgba(255,255,255,.2);
+    padding:6px 12px; border-radius:999px; white-space:nowrap; }
+
+  h2{ font-size:13px; font-weight:800; margin:0 0 8px; padding-left:10px;
+    border-left:4px solid var(--accent); display:flex; align-items:center; gap:7px; }
+  .col2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:start; }
+  .block{ margin-bottom:14px; break-inside:avoid; }
+
+  /* summary cards */
+  .points{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .pt{ border:1px solid var(--line); border-radius:11px; padding:13px 15px; background:#fff; }
+  .pt .n{ display:inline-block; background:var(--accent); color:#fff; font-size:9.5px; font-weight:800;
+    padding:3px 9px; border-radius:999px; margin-bottom:7px; letter-spacing:.02em; }
+  .pt b{ display:block; font-size:12.5px; line-height:1.45; }
+  .pt p{ margin:6px 0 0; font-size:10.5px; color:var(--sub); line-height:1.7; }
+
+  table{ width:100%; border-collapse:collapse; font-size:10px; }
+  th,td{ border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+  th{ background:var(--soft); font-weight:800; color:#4a3f6b; }
+  tr:nth-child(even) td{ background:#fbfaff; }
+  .tac{ text-align:center; }
+  .win{ color:var(--good); font-weight:800; }
+  .lose{ color:var(--bad); font-weight:800; }
+
+  .cmd{ font-family:"SF Mono",Menlo,Consolas,monospace; background:#2b2333; color:#fff;
+    padding:2px 7px; border-radius:5px; font-size:9.5px; font-weight:600; white-space:nowrap; }
+  code{ font-family:"SF Mono",Menlo,Consolas,monospace; font-size:9.5px; }
+  .pill{ display:inline-block; font-size:8.5px; font-weight:800; padding:1px 6px; border-radius:5px;
+    background:var(--soft); color:var(--accent); }
+
+  .note{ border-radius:10px; padding:11px 13px; font-size:10px; line-height:1.85; }
+  .note.warn{ background:#fff5f1; border:1px solid #ffd9cb; }
+  .note.good{ background:#eefaf3; border:1px solid #c7eed8; }
+  .note b{ }
+  .note .t{ font-weight:800; display:block; margin-bottom:2px; }
+
+  ul.t{ margin:5px 0; padding-left:16px; }
+  ul.t li{ margin:2px 0; }
+
+  .cta{ background:#2b2333; color:#fff; border-radius:12px; padding:13px 16px; text-align:center;
+    display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap; }
+  .cta .k{ background:#fff; color:var(--accent); font-weight:800; font-size:13px; padding:5px 16px; border-radius:8px; letter-spacing:.06em; }
+  .cta span{ font-size:11px; opacity:.95; }
+
+  .foot{ text-align:center; color:var(--sub); font-size:8.5px; margin-top:12px; }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+  <div class="hd">
+    <h1>Opus 4.8 チートシート<small>今日から使いこなす早見表｜cocona</small></h1>
+    <span class="tag">QUICK REFERENCE</span>
+  </div>
+
+  <!-- 30秒サマリー -->
+  <div class="block">
+    <h2>⚡ サマリー</h2>
+    <div class="points">
+      <div class="pt"><span class="n">1 正直になった</span><b>「できました」の嘘が消えた</b><p>コードの間違いを見逃す率が前世代の約1/4（4.6:51.9%→4.7:19.7%→4.8:3.7%）。長い作業の確認がラクに。</p></div>
+      <div class="pt"><span class="n">2 速い</span><b>fastモードで最大2.5倍速</b><p>賢さそのまま。<span class="cmd">/fast</span>で切替（コストは普通の約2倍）。</p></div>
+      <div class="pt"><span class="n">3 大量AI分担</span><b>Dynamic Workflows</b><p>同時最大16体／合計最大1,000体で大仕事を手分け。※Maxプラン以上。</p></div>
+      <div class="pt"><span class="n">4 テスト最強</span><b>SWE-bench Pro 69.2%で1位</b><p>第三者ランキングでもトップ。ただしターミナル作業はGPT-5.5に負け（全勝ではない）。</p></div>
+    </div>
+  </div>
+
+  <div class="col2">
+    <!-- コマンド早見 -->
+    <div class="block">
+      <h2>⌨️ コマンド早見（Claude Code）</h2>
+      <table>
+        <tr><th style="width:48%">やりたいこと</th><th>コマンド</th></tr>
+        <tr><td>モデルをOpus 4.8に切替</td><td><span class="cmd">/model</span></td></tr>
+        <tr><td>努力レベルを変える</td><td><span class="cmd">/effort</span></td></tr>
+        <tr><td>速さ重視に切替</td><td><span class="cmd">/fast</span></td></tr>
+        <tr><td>大量AIで分担（重い仕事）</td><td><span class="cmd">/effort</span>→ultracode<br>or 文中に <code>workflow</code></td></tr>
+        <tr><td>動いてるAIチームを覗く</td><td><span class="cmd">/workflows</span></td></tr>
+        <tr><td>本体を更新</td><td><span class="cmd">claude update</span></td></tr>
+      </table>
+    </div>
+
+    <!-- プラン早見 -->
+    <div class="block">
+      <h2>💰 プラン早見</h2>
+      <table>
+        <tr><th>プラン</th><th class="tac">月額</th><th class="tac">4.8</th><th class="tac">大量AI</th></tr>
+        <tr><td>無料</td><td class="tac">$0</td><td class="tac">△</td><td class="tac lose">×</td></tr>
+        <tr><td><b>Pro</b> <span class="pill">推奨</span></td><td class="tac">$20</td><td class="tac win">✓</td><td class="tac lose">×</td></tr>
+        <tr><td>Max 5x</td><td class="tac">$100〜</td><td class="tac win">✓</td><td class="tac win">○</td></tr>
+        <tr><td>Max 20x</td><td class="tac">$200</td><td class="tac win">✓</td><td class="tac win">○</td></tr>
+      </table>
+      <div class="note good" style="margin-top:7px;"><span class="t">🟢 損しない始め方</span>まず<b>Pro($20)</b>で普段使い→Claude Codeで大量AI/ultracodeを使いたくなったら<b>Maxに上げる</b>。</div>
+    </div>
+  </div>
+
+  <!-- effort早見 -->
+  <div class="block">
+    <h2>🎚 努力レベル(effort)早見 ＜Opus 4.8で最重要の設定＞</h2>
+    <div class="col2">
+      <table>
+        <tr><th>レベル</th><th>使いどころ</th></tr>
+        <tr><td><b>Low / Medium</b></td><td>軽い質問・手直し・要約</td></tr>
+        <tr><td><b>High</b> <span class="pill">基本コレ</span></td><td>普段使いの最適解。迷ったらこれ</td></tr>
+        <tr><td><b>Extra / Max</b></td><td>長い資料・込み入った相談・大事な判断</td></tr>
+        <tr><td><b>ultracode</b><br><span style="font-size:8.5px;color:var(--sub)">※ターミナル版のみ</span></td><td>大規模作成・全体のバグ探し等「1体じゃ大きすぎる仕事」</td></tr>
+      </table>
+      <div>
+        <div class="note good"><span class="t">🟢 結論</span>普段は<b>High</b>。長い資料や複雑な相談の時だけ<b>Extra／Max</b>へ。急ぎは据え置きで<span class="cmd">/fast</span>併用。</div>
+        <div class="note warn" style="margin-top:7px;"><span class="t">⚠️ プラン制限</span>ultracode／Workflowsは<b>Maxプラン以上</b>。Proで「動かない！」はプランが原因かも。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- トラブル -->
+  <div class="block">
+    <div class="note warn">
+      <span class="t">🛠 「/modelに4.8が出てこない！」時</span>
+      ① <span class="cmd">claude update</span> → ② ターミナルを閉じる → ③ 開き直す。これで選べるようになります。
+      <span style="display:block;margin-top:3px;">※デスクトップアプリは右下のモデル名クリックで切替。<b>ultracodeはターミナル版だけ</b>（アプリはMaxまで）。</span>
+    </div>
+  </div>
+
+  <p class="foot">© cocona ｜ Opus 4.8 チートシート ｜ 数値・仕様は2026年5月時点の公開情報に基づきます。最新は各公式をご確認ください。</p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Opus 4.8 努力レベル(effort)選び方ガイド</title>
+<style>
+  :root{
+    --ink:#2b2333; --sub:#6b6477; --accent:#7c5cff; --accent2:#ff7a59;
+    --good:#1faa6b; --bad:#e2574c; --line:#e7e2f2; --soft:#f3effd; --card:#fff;
+  }
+  @page{ size:A4; margin:12mm; }
+  *{ box-sizing:border-box; }
+  body{
+    margin:0; color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.6; font-size:11px; background:#faf8ff;
+  }
+  .sheet{ width:210mm; min-height:297mm; margin:0 auto; background:#fff; padding:14mm 13mm; page-break-after:always; }
+  .sheet:last-child{ page-break-after:auto; }
+
+  .hd{ display:flex; align-items:center; justify-content:space-between;
+    background:linear-gradient(135deg,#7c5cff,#9a6bff 55%,#ff7a59); color:#fff;
+    border-radius:14px; padding:17px 22px; margin-bottom:16px; }
+  .hd h1{ font-size:21px; margin:0; font-weight:800; letter-spacing:.01em; line-height:1.35; }
+  .hd h1 small{ display:block; font-size:11px; font-weight:600; opacity:.92; margin-top:4px; }
+  .hd .tag{ font-size:10px; font-weight:700; letter-spacing:.12em; background:rgba(255,255,255,.2);
+    padding:6px 12px; border-radius:999px; white-space:nowrap; }
+
+  h2{ font-size:13.5px; font-weight:800; margin:0 0 10px; padding-left:11px;
+    border-left:4px solid var(--accent); }
+  .block{ margin-bottom:16px; break-inside:avoid; }
+  .lead{ font-size:11px; color:#4a4357; line-height:1.75; margin:0 0 12px; }
+
+  table{ width:100%; border-collapse:collapse; font-size:10.5px; }
+  th,td{ border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; line-height:1.6; }
+  th{ background:var(--soft); font-weight:800; color:#4a3f6b; }
+  tr:nth-child(even) td{ background:#fbfaff; }
+  .tac{ text-align:center; }
+  .lv{ font-weight:800; font-size:11.5px; white-space:nowrap; }
+  .lv small{ display:block; font-weight:600; font-size:8.5px; color:var(--sub); margin-top:2px; }
+
+  .cmd{ font-family:"SF Mono",Menlo,Consolas,monospace; background:#2b2333; color:#fff;
+    padding:2px 7px; border-radius:5px; font-size:9.5px; font-weight:600; white-space:nowrap; }
+  code{ font-family:"SF Mono",Menlo,Consolas,monospace; font-size:9.5px; }
+  .pill{ display:inline-block; font-size:8.5px; font-weight:800; padding:1px 7px; border-radius:5px;
+    background:var(--soft); color:var(--accent); }
+  .dot{ display:inline-block; }
+
+  .note{ border-radius:11px; padding:12px 14px; font-size:10.5px; line-height:1.9; }
+  .note.warn{ background:#fff5f1; border:1px solid #ffd9cb; }
+  .note.good{ background:#eefaf3; border:1px solid #c7eed8; }
+  .note.info{ background:var(--soft); border:1px solid #e3dafb; }
+  .note .t{ font-weight:800; display:block; margin-bottom:4px; font-size:11px; }
+
+  .col2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:start; }
+
+  /* 判断フロー */
+  .flow{ display:flex; flex-direction:column; gap:9px; }
+  .frow{ display:flex; align-items:center; gap:11px; border:1px solid var(--line); border-radius:10px;
+    padding:11px 13px; background:#fff; }
+  .frow .if{ flex:1; font-size:10.5px; line-height:1.6; }
+  .frow .arrow{ color:var(--accent); font-weight:800; font-size:13px; }
+  .frow .then{ font-weight:800; font-size:11px; white-space:nowrap; color:var(--ink); }
+  .frow .then .cmd{ margin-left:2px; }
+
+  ul.t{ margin:6px 0; padding-left:17px; }
+  ul.t li{ margin:4px 0; line-height:1.7; }
+
+  .foot{ text-align:center; color:var(--sub); font-size:8.5px; margin-top:14px; line-height:1.6; }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+  <div class="hd">
+    <h1>努力レベル(effort)選び方ガイド<small>Opus 4.8でいちばん迷う設定を、これ1枚で｜cocona</small></h1>
+    <span class="tag">EFFORT GUIDE</span>
+  </div>
+
+  <!-- なぜ重要 -->
+  <div class="block">
+    <h2>🎚 そもそも「努力レベル(effort)」とは</h2>
+    <p class="lead">
+      AIに<b>どれだけしっかり考えてもらうか</b>の設定です。上げるほど賢くなりますが、その分トークン（＝お金）と時間も増えます。
+    </p>
+    <div class="note info">
+      <span class="t">📌 Opus 4.8では、ここがいちばん大事</span>
+      公式ガイドいわく「過去のどのOpusよりも、この設定で結果が大きく変わる」。<br>
+      つまり<b>effortを意識して選ぶだけで、出てくる答えの質がガラッと変わります</b>。
+    </div>
+  </div>
+
+  <!-- 段階表 -->
+  <div class="block">
+    <h2>📊 6段階の早見表</h2>
+    <table>
+      <tr>
+        <th style="width:20%">レベル</th>
+        <th style="width:26%">賢さ／コスト</th>
+        <th>こんな時に</th>
+      </tr>
+      <tr>
+        <td class="lv">Low</td>
+        <td>軽い・安い</td>
+        <td>ちょっとした質問、軽い言い換え</td>
+      </tr>
+      <tr>
+        <td class="lv">Medium</td>
+        <td>標準</td>
+        <td>普通の調べ物、文章の手直し・要約</td>
+      </tr>
+      <tr>
+        <td class="lv">High <span class="pill">基本コレ</span></td>
+        <td>しっかり・コスパ良</td>
+        <td><b>普段使いの最適解。迷ったらこれ</b></td>
+      </tr>
+      <tr>
+        <td class="lv">Extra</td>
+        <td>かなり賢い・やや高い</td>
+        <td>長い資料づくり、込み入った相談</td>
+      </tr>
+      <tr>
+        <td class="lv">Max</td>
+        <td>フルパワー・高い</td>
+        <td>難しい設計、大事な判断</td>
+      </tr>
+      <tr>
+        <td class="lv">ultracode<small>※ターミナル版のみ</small></td>
+        <td>最上位・大量AI起動</td>
+        <td>大規模な作成、全体のバグ探しなど「1体じゃ大きすぎる仕事」</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 結論 -->
+  <div class="col2 block">
+    <div class="note good">
+      <span class="t">🟢 まずこれだけ覚えればOK</span>
+      普段は <b>High</b> でOK。<br>
+      長い資料や複雑な相談の時だけ <b>Extra ／ Max</b> へ。<br>
+      急ぎのときは effort は据え置きで <span class="cmd">/fast</span> を併用。
+    </div>
+    <div class="note warn">
+      <span class="t">⚠️ ここだけ注意</span>
+      <b>ultracode</b> と大量AI機能(Workflows)は <b>Maxプラン以上</b>が必要。<br>
+      Proで「動かない！」となったら、プランが原因かもしれません。
+    </div>
+  </div>
+</div>
+
+<!-- 2ページ目 -->
+<div class="sheet">
+
+  <!-- 設定方法 -->
+  <div class="block">
+    <h2>⌨️ 設定のしかた</h2>
+    <div class="col2">
+      <div class="note info">
+        <span class="t">🖥 ターミナル版（Claude Code）</span>
+        <span class="cmd">/effort</span> と打つと、Low〜Max、さらに <b>ultracode</b> まで選べます。
+      </div>
+      <div class="note info">
+        <span class="t">💻 デスクトップアプリ</span>
+        モデル選択と同じ画面の「工数」項目から選択。<br>
+        ただし <b>ultracode はありません（Maxまで）</b>。
+      </div>
+    </div>
+  </div>
+
+  <!-- 用途別 -->
+  <div class="block">
+    <h2>🗂 用途別・おすすめレベル</h2>
+    <table>
+      <tr><th style="width:60%">やりたいこと</th><th>おすすめ</th></tr>
+      <tr><td>軽い質問・雑談・ちょっとした言い換え</td><td class="lv">Low / Medium</td></tr>
+      <tr><td>調べ物・要約・メール文面づくり</td><td class="lv">Medium / High</td></tr>
+      <tr><td>普段使い全般（迷ったらここ）</td><td class="lv">High</td></tr>
+      <tr><td>長い資料・台本・企画書づくり</td><td class="lv">Extra</td></tr>
+      <tr><td>複雑な相談・設計・大事な判断</td><td class="lv">Max</td></tr>
+      <tr><td>大規模な作成・全体のバグ探し</td><td class="lv">ultracode</td></tr>
+    </table>
+  </div>
+
+  <!-- 迷ったら -->
+  <div class="block">
+    <h2>🧭 迷ったときの判断フロー</h2>
+    <div class="flow">
+      <div class="frow">
+        <div class="if">答えが<b>浅い・抜けがある</b>と感じる</div>
+        <div class="arrow">→</div>
+        <div class="then">一段上げる</div>
+      </div>
+      <div class="frow">
+        <div class="if">軽い質問なのに<b>待たされる／お金が気になる</b></div>
+        <div class="arrow">→</div>
+        <div class="then">一段下げる</div>
+      </div>
+      <div class="frow">
+        <div class="if"><b>急いでいる</b>（質はそのままでいい）</div>
+        <div class="arrow">→</div>
+        <div class="then">据え置き＋<span class="cmd">/fast</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- よくある勘違い -->
+  <div class="block">
+    <h2>💡 よくある勘違い</h2>
+    <ul class="t">
+      <li><b>「とりあえずMaxが一番いい」ではない。</b> 軽い質問にMaxはお金と時間のムダ。質問の重さに合わせて選ぶのがコツ。</li>
+      <li><b>「お金を食う・遅い」は最上位フルパワー時の話。</b> 普段使い(High)でそこまでかかることはないので安心して大丈夫。</li>
+      <li><b>effortと<span class="cmd">/fast</span>は別物。</b> effort＝賢さの深さ、fast＝返答の速さ。急ぎは「effort据え置き＋fast」がベスト。</li>
+    </ul>
+  </div>
+
+  <p class="foot">© cocona ｜ Opus 4.8 努力レベル(effort)選び方ガイド ｜ 数値・仕様は2026年5月時点の公開情報に基づきます。最新は各公式をご確認ください。</p>
+</div>
+
+</body>
+</html>
